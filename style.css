@@ -67,3 +67,15 @@ body.party{animation:shake .5s linear 6,hue 3s linear}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
 @media(max-width:640px){body{font-size:16px}nav a{margin-left:14px;font-size:.8rem}.e1{right:42%}.e2{right:18%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.hero .big,.hero h1,.hero p,.hero .btn{opacity:1;transform:none}}
+
+.gallery{columns:3 240px;column-gap:24px}
+.shot{break-inside:avoid;margin-bottom:24px;border-radius:20px;overflow:hidden;border:2px solid rgba(40,224,255,.45);
+ box-shadow:0 0 24px rgba(40,224,255,.2);transition:transform .45s var(--ease),box-shadow .45s,border-color .45s}
+.shot:nth-child(even){border-color:rgba(255,79,163,.5);box-shadow:0 0 24px rgba(255,79,163,.2)}
+.shot:hover{transform:translateY(-8px) rotate(-1.2deg) scale(1.03);border-color:var(--gold);box-shadow:0 0 44px rgba(255,210,63,.6)}
+.shot img{display:block;width:100%;cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(5,5,25,.92);
+ opacity:0;pointer-events:none;transition:opacity .35s;cursor:zoom-out;padding:4vmin}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 0 60px rgba(40,224,255,.6);transform:scale(.9);transition:transform .45s var(--ease)}
+.lightbox.on img{transform:none}

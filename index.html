@@ -16,6 +16,7 @@
   <nav>
     <a href="#about">Обо мне</a>
     <a href="#works">Мои работы</a>
+    <a href="#gallery">Галерея</a>
     <a href="#contacts">Контакты</a>
   </nav>
 </header>
@@ -75,6 +76,18 @@
   </div>
 </section>
 
+<section id="gallery" class="block">
+  <h2 class="reveal">Галерея праздника 67</h2>
+  <p class="reveal">Наши любимые картинки праздника. Нажмите на фото, чтобы открыть крупнее.</p>
+  <div class="gallery">
+    <figure class="shot reveal"><img src="images/meme1.png" alt="Попугай с цепью 67 в игровом кресле и лазерами из глаз" loading="lazy"></figure>
+    <figure class="shot reveal"><img src="images/meme2.png" alt="Неоновая картинка 67 с лазерами из глаз над планетой" loading="lazy"></figure>
+    <figure class="shot reveal"><img src="images/meme3.png" alt="Кадр с лазерами из глаз на фоне игрового кресла" loading="lazy"></figure>
+    <figure class="shot reveal"><img src="images/meme4.png" alt="Фиолетовые лазеры из глаз" loading="lazy"></figure>
+    <figure class="shot reveal"><img src="images/meme5.png" alt="Кадр в наушниках с молниями из глаз" loading="lazy"></figure>
+  </div>
+</section>
+
 <section id="contacts" class="block">
   <h2 class="reveal">Контакты</h2>
   <p class="reveal">Напишите нам, если хотите оформить свой праздник.</p>
@@ -87,6 +100,8 @@
 </main>
 
 <footer>© 2026 АРСЕНИЙ И АНЕЛЯ • 67</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
 
 <script>
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -119,6 +134,10 @@ function count(el){const to=+el.dataset.to;if(reduce){el.textContent=to;return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
  e.target.querySelectorAll('.num').forEach(count);io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.shot img').forEach(im=>im.addEventListener('click',e=>{e.stopPropagation();lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')}));
+lb.addEventListener('click',e=>{e.stopPropagation();lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 </script>
 </body>
 </html>
